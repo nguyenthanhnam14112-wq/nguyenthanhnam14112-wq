@@ -1,24 +1,23 @@
 ### Hi, I'm Nguyen Thanh Nam
 
-High school Computer Science & AI researcher in **Da Nang, Vietnam**, focused on **model compression, physics-informed edge AI, and competitive programming (`C++`)**.
+High school CS & AI researcher in **Da Nang, Vietnam** — focusing on **model compression, privacy-first edge AI, and C++ algorithms**.
 
 ---
 
-### Selected Research & Engineering
+### Selected Research
 
-#### 1. ViSlim — Offline Vietnamese Multi-Dialect Speech Recognition
-> *Code is currently **Private** pending Science & Engineering Fair (KHKT) evaluation; will be open-sourced under the MIT License afterward.*
+#### 1. ViSlim — Privacy-First Offline Vietnamese Multi-Dialect ASR
+> *Repository is **Private** pending KHKT evaluation; will be open-sourced under MIT afterward.*
 
-- **Compression (vs. `PhoWhisper-small` 967 MB):** Compressed `12 enc / 12 dec` into `12 enc (FFN 2304) / 8 dec` (`151.5M` params, `1,971` Vietnamese tokens) via sensitivity-guided structured pruning, vocabulary pruning, and 4-bit QAT/ONNX → **`137.6 MB` (`7×` smaller than base `967 MB`)**.
-- **Accuracy (ViMD Test · 2,026 utt · 10.87h):** **`9.89%` WER** *(95% CI: 9.50–10.32 · North 8.22% / Central 12.58% / South 9.40% · TER 0.42%)* — **`-4.13` pts WER vs. vanilla `PhoWhisper-small` (`14.02%`)**, with no statistically significant drop vs. the full `967 MB` fine-tuned pipeline (`9.65%`).
-- **Offline Speed & App (`ViSlim Live`):** **`RTF 0.24`** (`4.2×` faster than real-time — processing 10s of audio in ~2.4s on **Apple M1 Pro CPU, 8 threads**, measured on ViMD Val `10.26h`; `RTF 0.47` on Xeon 10T), deployed in a 100% offline Flutter app (`Android / iOS / macOS`).
+- **Compression:** Compressed `PhoWhisper-small` (`967 MB`) → **`137.6 MB` (`7×` smaller)** 4-bit ONNX (`12 enc FFN-2304 / 8 dec`, `151.5M` params, `1,971` Vietnamese tokens) via sensitivity-guided structured pruning, vocab pruning, and 4-bit QAT.
+- **Accuracy (ViMD Test · 2,026 utt · 10.87h):** **`9.89%` WER** *(North 8.22% · Central 12.58% · South 9.40% · TER 0.42%)* — **`-4.13` pts vs. vanilla `PhoWhisper-small` (`14.02%`)**, statistically on par with the full `967 MB` fine-tuned model (`9.65%`).
+- **Speed (`ViSlim Live`):** **`RTF 0.24`** (`4.2×` real-time on Apple M1 Pro CPU, 8T; `RTF 0.47` on Xeon 10T), running 100% offline on `Android / iOS / macOS`.
+- **Applications & Privacy:** Built for **live captions, voice-to-text notes, and cross-dialect conversation** (with built-in dialect-to-standard Vietnamese normalization) in offline/low-connectivity settings. All audio stays strictly on-device — **preventing unauthorized data collection/leaks**, enhancing **data safety**, and enabling **personalized local speech processing** without cloud servers.
 
-#### 2. HydroCast — Physics-Informed Deep Learning for River Surface Velocimetry
-> *Applied ML/CV prototype combining optical flow (`DIS-Medium`) with a custom native-resolution Physics-Informed U-Net (`HydroNet v6`) to map 2D river velocity (`m/s`), eddy pockets, and current seams from monocular video.*
-
-- **Model Size (vs. `NeuFlow v2` 40.2 MB ONNX):** `HydroNet v6` (`127K` params) quantized to **`216 KB` INT8 ONNX** (`534 KB` FP32) — **`~190×` smaller than `NeuFlow v2`**.
-- **Accuracy (Held-Out Bodart Benchmark · 8,458 GT points):** `DIS-Med + HydroNet v6 INT8` achieves **`0.3048 m/s` EPE** *(95% CI: 0.3021–0.3077)* and **`14.35%` MAPE** — reducing MAPE by **`-7.94` pts vs. `DIS-Medium` baseline** (`22.29%`, `0.3357 m/s` EPE; paired Wilcoxon `p < 1e-18`) and outperforming `NeuFlow v2` (`27.33%` MAPE, `0.3868 m/s` EPE).
-- **OOD Robustness & CPU Speed:** Cuts MAE by **`23.3%` vs. `DIS-Medium`** under 90°-rotated glare OOD tests (`0.1856 → 0.1424 m/s`), running at **`3.88 FPS` on CPU** (`4.4×` faster than `NeuFlow v2` at `0.88 FPS` on the same held-out benchmark), with Streamlit & Flutter offline interfaces.
+#### 2. HydroCast — Physics-Informed Edge AI for River Surface Velocimetry
+- **Model:** Custom Physics-Informed U-Net (`HydroNet v6`, `127K` params) quantized to **`216 KB` INT8 ONNX** — **`~190×` smaller than `NeuFlow v2` (`40.2 MB`)**, paired with `DIS-Medium` optical flow to map 2D velocity (`m/s`), eddies, and current seams from monocular video.
+- **Accuracy (Bodart Held-Out · 8,458 GT pts):** **`0.3048 m/s` EPE · `14.35%` MAPE** — **`-7.94` pts MAPE vs. `DIS-Medium`** (`22.29%`, Wilcoxon `p < 1e-18`) and better than `NeuFlow v2` (`27.33%`).
+- **Robustness & Speed:** **`-23.3%` MAE vs. `DIS-Medium`** under 90°-rotated glare OOD tests; **`3.88 FPS` on CPU** (`4.4×` faster than `NeuFlow v2` at `0.88 FPS`), with Streamlit & Flutter offline apps.
 
 ---
 
